@@ -1,0 +1,24 @@
+# ---------------------------------------------------------------
+# PHP 8.2 (cPanel / MultiPHP).
+# Skipped automatically where mod_php is loaded (e.g. local XAMPP),
+# so it cannot break the site on a development machine.
+# ---------------------------------------------------------------
+<IfModule !mod_php.c>
+    <IfModule mime_module>
+        AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+    </IfModule>
+</IfModule>
+
+# No directory listing
+Options -Indexes
+
+# Block direct web access to the internal PHP includes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# Hide dotfiles and config-style files
+<FilesMatch "^\.(?!well-known)|\.(sql|log|ini|bak)$">
+    Require all denied
+</FilesMatch>

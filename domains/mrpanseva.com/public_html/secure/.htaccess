@@ -1,0 +1,10 @@
+# Enable the RewriteEngine
+RewriteEngine On
+
+Options -Indexes
+
+RewriteRule ^index.html$ index.php [L]
+
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.+) - [PT,L]
+RewriteRule ^(.*)/?$ index.php?file=$1 [QSA]

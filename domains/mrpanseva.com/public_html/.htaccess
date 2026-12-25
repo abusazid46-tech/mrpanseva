@@ -1,0 +1,24 @@
+RewriteEngine On
+
+# Rewrite rule to remove .php extension from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [NC,L]
+
+# Redirect specific file extensions to their corresponding .php file
+RewriteRule ^(.+)\.(html|asp|aspx|php|htm|py|jsp)$ $1.php [NC,L]
+
+# Redirect any other request for .php files to the clean URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# Optional: Handle any .php file requests to the clean URL
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.*)\.php$ $1 [R=301,L]
+
+# PHP Settings
+php_value upload_max_filesize 1024M
+php_value post_max_size 1024M
+php_value max_execution_time 3600
+php_value max_input_time 3600
+php_value memory_limit 1024M

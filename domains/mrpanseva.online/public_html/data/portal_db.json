@@ -1,0 +1,113 @@
+{
+    "razorpay": {
+        "enabled": true,
+        "mode": "test",
+        "key_id": "rzp_test_YourKeyIdHere",
+        "key_secret": "YourKeySecretHere",
+        "currency": "INR"
+    },
+    "plans": {
+        "Trial": {
+            "name": "Trial",
+            "amount": 0,
+            "days": 7,
+            "doc_limit": 15,
+            "desc": "7 din ka trial pack — basic print & PDF tools ke liye."
+        },
+        "Starter": {
+            "name": "Starter",
+            "amount": 299,
+            "days": 30,
+            "doc_limit": 200,
+            "desc": "Chhote cyber cafe ke liye 30 din ka starter pack."
+        },
+        "Business": {
+            "name": "Business",
+            "amount": 799,
+            "days": 90,
+            "doc_limit": 1000,
+            "desc": "Active print shop ke liye 90 din ka business pack."
+        },
+        "Enterprise": {
+            "name": "Enterprise",
+            "amount": 1999,
+            "days": 365,
+            "doc_limit": 999999,
+            "desc": "Multi-counter \/ high-volume cyber cafe ke liye 1 saal ka plan."
+        }
+    },
+    "portals": {
+        "pan": "https:\/\/mrpanseva.com",
+        "print": "https:\/\/mrpanseva.shop",
+        "printout": "https:\/\/mrpanseva.online"
+    },
+    "company": {
+        "name": "Mrpanseva",
+        "tagline": "Digital Print, PAN & Cyber Cafe Ecosystem",
+        "copyright": "© 2026 Mrpanseva — All Rights Reserved.",
+        "phone": "+918473928302",
+        "email": "support@mrpanseva.com",
+        "address": "Guwahati, Assam, India",
+        "whatsapp": "918473928302",
+        "youtube": "https:\/\/youtube.com",
+        "telegram": "https:\/\/telegram.org"
+    },
+    "users": [
+        {
+            "id": 1,
+            "name": "Super Admin",
+            "username": "admin",
+            "password": "$2y$10$H6bPHil5bM6qyRfN1LO4EefJlBH1WgivRLh218NjqUDFl8Ot.KHl2",
+            "role": "admin",
+            "phone": "+918473928302",
+            "plan": "Enterprise",
+            "expires_at": "2027-11-29",
+            "status": "active"
+        },
+        {
+            "id": 2,
+            "name": "Demo Cafe Member",
+            "username": "member",
+            "password": "$2y$10$wRVeEzXQZYcUtvNYHCWZ2efMv3Vv6nhcKzNYT.xzwRq13kZu6nrdq",
+            "role": "member",
+            "phone": "+919876543210",
+            "plan": "Trial",
+            "expires_at": "2026-12-06",
+            "status": "active"
+        },
+        {
+            "id": 3,
+            "name": "A Rahman xerox & onlime shop",
+            "username": "Abdur Rahman",
+            "password": "$2y$10$NfIH6BvY7xluALrc0H1oYOghi793E77\/hLjdGhc4ZfLLjb5EdYGJS",
+            "role": "member",
+            "phone": "9365757769",
+            "plan": "Trial",
+            "expires_at": "2026-12-07",
+            "status": "active"
+        },
+        {
+            "id": 4,
+            "name": "SIRAJUL SHOP",
+            "username": "7002465724",
+            "password": "$2y$10$Ho0jrvlW3mniwl\/oenQCaeKf4Aw.rDCbWN\/GkMxgb.3Jnmiz0vfEK",
+            "role": "member",
+            "phone": "7002465724",
+            "plan": "Trial",
+            "expires_at": "2026-12-07",
+            "status": "active"
+        },
+        {
+            "id": 5,
+            "name": "Swgwmsar Basumatary",
+            "username": "6001612413",
+            "password": "$2y$10$ip42\/e26mPju11\/uphr4ceyutvjBxkwHlPsbxErNzglFbYuYApkQ6",
+            "role": "member",
+            "phone": "6001612413",
+            "plan": "Trial",
+            "expires_at": "2026-12-07",
+            "status": "active"
+        }
+    ],
+    "payments": []
+}

@@ -1,0 +1,481 @@
+<?php include('includes/header.php'); ?>
+
+<body class="app sidebar-mini rtl">
+<div class="wrapper">
+
+<?php include('includes/nav.php'); ?>
+<?php include('includes/sidebar.php'); ?>
+
+
+<div class="content-wrapper">
+<main class="app-content">
+
+<style>
+    /* Modern Global Resets */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #64748b;
+    --success-color: #22c55e;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Page Heading Style */
+.page-subheading {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    margin-bottom: -50px;
+    padding-bottom: 80px;
+}
+
+.page-subheading h1 {
+    font-weight: 700;
+    font-size: 24px;
+    margin: 0;
+    color: white;
+}
+
+.page-subheading a {
+    display: inline-block;
+    background: #ffffff;
+    color: var(--primary-color) !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    text-decoration: none;
+    margin-left: 15px !important;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.page-subheading a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Main Card Container */
+.card {
+    max-width: 1100px;
+    margin: 0 auto 50px auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: none;
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 40px;
+}
+
+/* Section Headings */
+h3 {
+    color: var(--primary-color);
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 15px;
+}
+
+h3 u, b {
+    text-decoration: none !important;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+/* Form Controls */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.label, label {
+    font-weight: 600 !important;
+    font-size: 13px;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-control, .form-control1, select.form-control, textarea.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    color: var(--text-main);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Table Styling */
+.table-responsive {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #f1f5f9;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--secondary-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    padding: 12px;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Checkbox and Color Picker Styling */
+.form-check {
+    padding-left: 0;
+    margin-bottom: 10px;
+}
+
+.form-check-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500 !important;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+input[type="color"] {
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border: none;
+    padding: 15px 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+    filter: brightness(1.1);
+}
+
+/* Responsive Grid Tweaks */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 20px;
+    }
+    .col-md-3, .col-md-4 {
+        margin-bottom: 10px;
+    }
+}
+
+/* UI Helper hidden */
+.input-helper {
+    display: none;
+}
+</style>
+         <div class="page-subheading">
+            <h1>PAN Card Annexure a For Name and Father Name Correction Form <a href="form/Annexure A.pdf" target="_blank" style="margin:0px;padding:0px;color:black;"> Form Download</a></h1>
+         </div>
+         <div class="card">
+            <div class="card-body">
+<form role="form" class="form-horizontal" method="POST" target="_blank" action="https://eform.vleclub.in/download-annexure-a-form.php" enctype="multipart/form-data" id="formid" name="formid" novalidate="novalidate">
+<fieldset>
+<div class="row col-md-12 col-sm-12 col-xs-12">
+<div class="col-md-3" style="">
+<div class="form-group">
+<div class="form-check form-check-flat">
+<label class="form-check-label" style="font-weight:bold;">
+<input type="color" name="textcolor" value="#3d64ff">Font Color
+<i class="input-helper"></i><i class="input-helper"></i><i class="input-helper"></i><i class="input-helper"></i></label>
+</div>
+</div>
+</div>
+<div class="col-md-3" style="">
+<div class="form-group">
+<div class="form-check form-check-flat">
+<label class="form-check-label" style="font-weight:bold;">
+<input type="checkbox" class="form-check-input" checked="" value="bold" name="bold_font">
+Bold Font
+<i class="input-helper"></i><i class="input-helper"></i><i class="input-helper"></i><i class="input-helper"></i></label>
+</div>
+</div>
+</div>
+</div>
+<div class="row col-md-12 col-sm-12 col-xs-12">
+<h4><u><b>Annexure A Details : </b></u> </h4>
+</div>
+<hr style="border-color:#dedede;border-style:dashed;margin-top:5px;margin-bottom:5px;">
+<div class="row col-md-12 col-sm-12 col-xs-12">
+
+<div class="col-md-3 col-sm-3 col-xs-6">
+<label class="label">New Full Name : </label>
+<div class="form-group">
+<input type="text" autocomplete="off" class="form-control" maxlength="30" name="fullname"  id="fullname" placeholder="Enter Full Name">
+</div>
+</div>
+
+<div class="col-md-3 col-sm-3 col-xs-6">
+<label class="label">Previous Full Name : </label>
+<div class="form-group">
+<input type="text" autocomplete="off" class="form-control" maxlength="30" name="pfullname"  id="pfullname" placeholder="Enter Previous Full Name">
+</div>
+</div>
+
+<div class="col-md-3 col-sm-3 col-xs-6">
+<label class="label">Father's Name : </label>
+<div class="form-group">
+<input type="text" class="form-control" autocomplete="off" maxlength="30" name="fthname"  id="fthname" placeholder="Enter Father's Name">
+</div>
+</div>
+
+<div class="col-md-3 col-sm-3 col-xs-6">
+<label class="label">Previous Father's Name : </label>
+<div class="form-group">
+<input type="text" class="form-control" autocomplete="off" maxlength="30" name="pfthname"  id="pfthname" placeholder="Enter Father's Name">
+</div>
+</div>
+<div class="col-md-3 col-sm-3 col-xs-6">
+<label class="label">Date of Birth : </label>
+<div class="form-group">
+<input type="text" class="form-control" autocomplete="off" maxlength="30" name="dob"  id="dob" placeholder="DD-MM-YYYY">
+</div>
+</div>
+
+<div class="col-md-3 col-sm-2 col-xs-22">
+<label class="label">Residence Address : </label>
+<div class="form-group">
+<textarea type="text" rows="3" class="form-control" autocomplete="off" maxlength="100" name="readdress" placeholder="Ente Home Address According Aadhar"></textarea>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-2 col-xs-22">
+<label class="label">Office Address : </label>
+<div class="form-group">
+<input type="text" class="form-control" autocomplete="off" maxlength="40" name="officeadd"  id="officeadd" placeholder="Enter Office Address">
+</div>
+</div>
+
+
+</div>
+
+<div class="row col-md-12 col-sm-12 col-xs-12">
+
+<div class="col-md-12" style="">
+<div class="form-group">
+<label for="fullname"> &nbsp; </label><br>
+<input class="btn btn-primary col-md-12" type="submit" value="DOWNLOAD" id="sbmtbtn">
+</div>
+</div>
+</div>
+</fieldset>
+</form>
+		  
+		  </div>
+        
+			  
+			  
+            </div>
+    <script>
+		      /**
+ * PAN Card Form 49A - Logic Handler
+ * Current Date: January 2026
+ */
+
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // --- 1. ELEMENT SELECTORS ---
+    const form = document.getElementById('formid');
+    const fname = document.getElementById('fname');
+    const mname = document.getElementById('mname');
+    const lname = document.getElementById('lname');
+    const printname = document.getElementById('printname');
+    const dobInput = document.getElementById('dob_date');
+    const ageInput = document.getElementById('age');
+    const capacitySelect = document.getElementsByName('capacity')[0];
+    
+    // Aadhaar & Mobile fields
+    const aadhaarInput = document.getElementsByName('aadhaarno')[0];
+    const mobileInput = document.getElementsByName('mobile')[0];
+    const pincodeInputs = [document.getElementsByName('pincode')[0], document.getElementsByName('office_pincode')[0], document.getElementsByName('gpincode')[0]];
+
+    // --- 2. AUTOMATIC NAME FORMATTING ---
+    // Combines First, Middle, and Last name into the "Name to be Printed" field
+    const updatePrintName = () => {
+        let full = [fname.value, mname.value, lname.value]
+            .filter(part => part.trim() !== "")
+            .join(' ');
+        printname.value = full.toUpperCase();
+    };
+
+    [fname, mname, lname].forEach(el => {
+        el.addEventListener('keyup', updatePrintName);
+        el.addEventListener('blur', () => el.value = el.value.toUpperCase());
+    });
+
+    // --- 3. AGE CALCULATION & MINOR LOGIC ---
+    const calculateAge = () => {
+        const dateStr = dobInput.value; // Expected format: dd/mm/yyyy
+        if (!dateStr || dateStr.length < 10) return;
+
+        const parts = dateStr.split("/");
+        const day = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10) - 1;
+        const year = parseInt(parts[2], 10);
+        
+        const birthDate = new Date(year, month, day);
+        const today = new Date(); // Current system date (2026)
+        
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+        
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+
+        ageInput.value = age;
+
+        // Logic: If Minor (Under 18), update Capacity and warn user
+        if (age < 18 && age >= 0) {
+            capacitySelect.value = "REPRESENTATIVE ASSESSEE";
+            // Highlight Guardian section
+            document.querySelector('[name="gfname"]').style.backgroundColor = "#fff3cd";
+        } else {
+            capacitySelect.value = "HIMSELF/HERSELF";
+            document.querySelector('[name="gfname"]').style.backgroundColor = "";
+        }
+    };
+
+    dobInput.addEventListener('blur', calculateAge);
+    
+    // Auto-format DOB while typing (adds slashes)
+    dobInput.addEventListener('input', function(e) {
+        let v = this.value.replace(/\D/g, '').slice(0, 8);
+        if (v.length >= 5) {
+            this.value = `${v.slice(0,2)}/${v.slice(2,4)}/${v.slice(4,8)}`;
+        } else if (v.length >= 3) {
+            this.value = `${v.slice(0,2)}/${v.slice(2,4)}`;
+        }
+    });
+
+    // --- 4. NUMERIC RESTRICTIONS ---
+    const forceNumeric = (e) => {
+        e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    };
+
+    aadhaarInput.addEventListener('input', forceNumeric);
+    mobileInput.addEventListener('input', forceNumeric);
+    pincodeInputs.forEach(p => p.addEventListener('input', forceNumeric));
+
+    // --- 5. SMART CHECKBOXES ---
+    // If "Individual" is checked, uncheck other statuses
+    const individualCheckbox = document.getElementsByName('st_ind')[0];
+    const otherCheckboxes = document.querySelectorAll('input[name^="st_"]:not([name="st_ind"])');
+
+    individualCheckbox.addEventListener('change', function() {
+        if(this.checked) {
+            otherCheckboxes.forEach(cb => cb.checked = false);
+        }
+    });
+
+    // --- 6. FINAL FORM VALIDATION ---
+    form.addEventListener('submit', function(e) {
+        let errors = [];
+
+        // Validate Aadhaar (12 digits)
+        if (aadhaarInput.value.length > 0 && aadhaarInput.value.length !== 12) {
+            errors.push("Aadhaar Number must be exactly 12 digits.");
+        }
+
+        // Validate Mobile (10 digits)
+        if (mobileInput.value.length !== 10) {
+            errors.push("Please enter a valid 10-digit Mobile Number.");
+        }
+
+        // Validate Mandatory Name
+        if (lname.value.trim() === "") {
+            errors.push("Last Name is mandatory.");
+        }
+
+        // Validate DOB
+        if (dobInput.value.length < 10) {
+            errors.push("Please enter Date of Birth in dd/mm/yyyy format.");
+        }
+
+        if (errors.length > 0) {
+            e.preventDefault(); // Stop form submission
+            alert("Please fix the following errors:\n\n- " + errors.join("\n- "));
+        }
+    });
+
+    // Initialize Apply Date to Today if empty
+    const applyDateInput = document.getElementById('apply_date');
+    if(applyDateInput && applyDateInput.value === "01/01/2026") {
+        const today = new Date();
+        const dd = String(today.getDate()).padStart(2, '0');
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const yyyy = today.getFullYear();
+        applyDateInput.value = dd + '/' + mm + '/' + yyyy;
+    }
+});
+		  </script>
+		  <?php
+require_once("../layouts/members/foot.php");
+?>
